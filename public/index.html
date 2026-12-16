@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Huddle · Team meetings</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <section id="home">
+      <div class="top">
+        <b class="brand"
+          ><svg
+            viewBox="0 0 32 32"
+            stroke="currentColor"
+            stroke-width="5"
+            stroke-linecap="round"
+          >
+            <path d="M4 14v5M12 6v20M20 10v12M28 13v6" /></svg
+          ><span>Huddle</span></b
+        >
+        <div class="grow"></div>
+        <div class="row" id="profile"></div>
+      </div>
+      <div id="welcome">Connecting to Huddle…</div>
+    </section>
+    <div id="meeting" hidden>
+      <header>
+        <b class="brand"
+          ><svg
+            viewBox="0 0 32 32"
+            stroke="currentColor"
+            stroke-width="5"
+            stroke-linecap="round"
+          >
+            <path d="M4 14v5M12 6v20M20 10v12M28 13v6" /></svg
+          ><span>Huddle</span></b
+        ><i class="sep"></i>
+        <h1>Meeting</h1>
+        <div class="timer">● <span id="time">00:00</span></div>
+        <div class="grow"></div>
+        <button id="listen" hidden>Enable sound</button
+        ><small class="wide">Connecting…</small
+        ><button id="invite" title="Invite people">
+          @plus <span class="inviteText">Invite</span></button
+        ><button id="account" class="avatar plain" title="Room info"></button>
+      </header>
+      <main>
+        <section id="stage">
+          <div id="work" hidden></div>
+          <div id="grid"></div>
+        </section>
+        <aside>
+          <nav></nav>
+          <div id="feed"></div>
+          <form>
+            <button id="attach" type="button" class="plain" title="Attach file">
+              @clip</button
+            ><input
+              id="message"
+              autocomplete="off"
+              placeholder="Message everyone…"
+              aria-label="Message everyone"
+              maxlength="1500"
+            /><button class="primary" title="Send">@send</button>
+          </form>
+        </aside>
+      </main>
+      <footer>
+        <button class="plain" id="info">@shield Room info</button
+        ><button id="mic" title="Microphone">@mic</button
+        ><button id="cam" title="Camera">@cam</button><i class="sep"></i
+        ><button id="share" title="Share screen">@share</button
+        ><button id="board" title="Whiteboard">@pen</button
+        ><button id="hand" title="Raise hand">@hand</button
+        ><button id="more" title="More options">@dots</button><i class="sep"></i
+        ><button id="leave" class="danger" title="Leave meeting">
+          @phone <span class="wide">Leave</span></button
+        ><button id="panel" class="on" title="Toggle side panel">@chat</button>
+      </footer>
+    </div>
+    <input type="file" hidden id="upload" />
+    <dialog></dialog>
+    <div hidden id="toast" role="status"></div>
+    <script src="/socket.io/socket.io.js"></script>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

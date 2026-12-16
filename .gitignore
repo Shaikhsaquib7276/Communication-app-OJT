@@ -1,0 +1,5 @@
+node_modules/
+.env
+.huddle-key
+*.log
+.DS_Store
